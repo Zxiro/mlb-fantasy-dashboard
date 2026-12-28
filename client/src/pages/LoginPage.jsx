@@ -14,7 +14,7 @@ function LoginPage() {
   // Initialize Yahoo Auth URL on component mount
   useEffect(() => {
     if (!hasSetUrlRef.current) {
-      const clientId = process.env.REACT_APP_YAHOO_CLIENT_ID;
+      const clientId = import.meta.env.VITE_YAHOO_CLIENT_ID || import.meta.env.REACT_APP_YAHOO_CLIENT_ID;
       if (!clientId) {
         setError('Yahoo Client ID is not configured in the frontend environment.');
         setYahooAuthUrl('#');
@@ -74,7 +74,7 @@ function LoginPage() {
     setError('');
     processedUrlErrorCodeRef.current = null;
     
-    const callbackUrl = `${process.env.REACT_APP_API_URL || 'http://localhost:5001'}/api/auth/yahoo/callback?code=${encodeURIComponent(authCode.trim())}`;
+    const callbackUrl = `${import.meta.env.VITE_API_URL || import.meta.env.REACT_APP_API_URL || 'http://localhost:5001'}/api/auth/yahoo/callback?code=${encodeURIComponent(authCode.trim())}`;
     window.location.href = callbackUrl;
   };
 
